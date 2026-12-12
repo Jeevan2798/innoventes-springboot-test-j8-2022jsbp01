@@ -12,4 +12,6 @@ public class ApplicationErrorCodes {
 	public static final String DATA_ACCESS_VIOLATION = "data.access.violation";
 
 	public static final String COMPANY_NOT_FOUND = "company.notfound";
+	public static final String COMPANY_NOT_FOUND_FOR_COMPANY_CODE = "company.code.notfound";
+	public static final String COMPANY_CODE_ALREADY_EXISTS = "company.code.already.exists";
 }

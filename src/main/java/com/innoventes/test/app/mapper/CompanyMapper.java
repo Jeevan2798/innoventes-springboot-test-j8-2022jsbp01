@@ -15,4 +15,10 @@ public interface CompanyMapper {
 	Set<CompanyDTO> getCompanyDTOSet(Set<Company> entitySet);
 
 	Company getCompany(CompanyDTO dto);
+
+	/**
+	 * Copies every modifiable value of the DTO on to the given entity and returns
+	 * the same entity instance. The identifier of the entity is never changed.
+	 */
+	Company updateCompany(CompanyDTO dto, Company entity);
 }

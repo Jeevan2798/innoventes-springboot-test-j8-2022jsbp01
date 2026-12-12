@@ -16,20 +16,21 @@ public class CompanyMapperImpl implements CompanyMapper {
 	@Override
 	public CompanyDTO getCompanyDTO(Company entity) {
 		CompanyDTO dto = new CompanyDTO();
-		
+
 		dto.setId(entity.getId());
 		dto.setCompanyName(entity.getCompanyName());
 		dto.setEmail(entity.getEmail());
 		dto.setStrength(entity.getStrength());
 		dto.setWebSiteURL(entity.getWebSiteURL());
-		
+		dto.setCompanyCode(entity.getCompanyCode());
+
 		return dto;
 	}
 
 	@Override
 	public List<CompanyDTO> getCompanyDTOList(List<Company> entityList) {
 		List<CompanyDTO> dtoList = new ArrayList<CompanyDTO>();
-		
+
 		for (Company entity : entityList) {
 			dtoList.add(getCompanyDTO(entity));
 		}
@@ -40,7 +41,7 @@ public class CompanyMapperImpl implements CompanyMapper {
 	@Override
 	public Set<CompanyDTO> getCompanyDTOSet(Set<Company> entitySet) {
 		Set<CompanyDTO> dtoSet = new HashSet<CompanyDTO>();
-		
+
 		for (Company entity : entitySet) {
 			dtoSet.add(getCompanyDTO(entity));
 		}
@@ -51,13 +52,25 @@ public class CompanyMapperImpl implements CompanyMapper {
 	@Override
 	public Company getCompany(CompanyDTO dto) {
 		Company entity = new Company();
-		
+
 		entity.setId(dto.getId());
 		entity.setCompanyName(dto.getCompanyName());
 		entity.setEmail(dto.getEmail());
 		entity.setStrength(dto.getStrength());
 		entity.setWebSiteURL(dto.getWebSiteURL());
-		
+		entity.setCompanyCode(dto.getCompanyCode());
+
+		return entity;
+	}
+
+	@Override
+	public Company updateCompany(CompanyDTO dto, Company entity) {
+		entity.setCompanyName(dto.getCompanyName());
+		entity.setEmail(dto.getEmail());
+		entity.setStrength(dto.getStrength());
+		entity.setWebSiteURL(dto.getWebSiteURL());
+		entity.setCompanyCode(dto.getCompanyCode());
+
 		return entity;
 	}
 

@@ -20,11 +20,16 @@ public class ValidationExceptionDetails extends ExceptionDetails {
 	}
 
 	public void addFieldValidationErrors(List<FieldError> fieldErrors) {
-		fieldErrors.forEach(this::addValidationError);
+		fieldErrors.forEach(fieldError -> addValidationError(fieldError));
 	}
 
 	public void addGlobalValidationErrors(List<ObjectError> globalErrors) {
-		globalErrors.forEach(this::addValidationError);
+		globalErrors.forEach(globalError -> addValidationError(globalError));
+	}
+
+	private void addValidationError(FieldError fieldError) {
+		addError(new ValidationError(fieldError.getObjectName(), fieldError.getField(), fieldError.getRejectedValue(),
+				fieldError.getDefaultMessage()));
 	}
 
 	private void addValidationError(ObjectError objectError) {
@@ -34,7 +39,7 @@ public class ValidationExceptionDetails extends ExceptionDetails {
 	private void addValidationError(String objectName, String message) {
 		addError(new ValidationError(objectName, message));
 	}
-	
+
 	private void addError(AbstractError error) {
 		if (errors == null) {
 			errors = new ArrayList<>();
